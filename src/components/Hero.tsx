@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AnimatedGrid from "./AnimatedGrid";
 
 const Hero = () => {
   const scrollToProjects = () => {
@@ -17,6 +18,7 @@ const Hero = () => {
     <section className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 gradient-hero opacity-50" />
+      <AnimatedGrid />
       <motion.div
         animate={{
           scale: [1, 1.2, 1],
