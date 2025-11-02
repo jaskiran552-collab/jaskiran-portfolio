@@ -22,19 +22,35 @@ const AnimatedGrid = () => {
     const cols = Math.ceil(canvas.width / gridSize);
     const rows = Math.ceil(canvas.height / gridSize);
     
-    // Create grid cells with random initial states
-    const cells: { opacity: number; targetOpacity: number; speed: number }[] = [];
+    // Wave animation state
+    let waveProgress = 0;
+    let waveDirection: "left" | "right" | "top" | "bottom" = "right";
+    let waveSpeed = 0.015;
+    
+    // Create grid cells
+    const cells: { opacity: number }[] = [];
     for (let i = 0; i < cols * rows; i++) {
-      cells.push({
-        opacity: Math.random() * 0.3,
-        targetOpacity: Math.random() * 0.5,
-        speed: 0.002 + Math.random() * 0.005,
-      });
+      cells.push({ opacity: 0 });
     }
+
+    const startNewWave = () => {
+      waveProgress = 0;
+      const directions: ("left" | "right" | "top" | "bottom")[] = ["left", "right", "top", "bottom"];
+      waveDirection = directions[Math.floor(Math.random() * directions.length)];
+      waveSpeed = 0.01 + Math.random() * 0.02;
+    };
+
+    startNewWave();
 
     let animationFrame: number;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Update wave progress
+      waveProgress += waveSpeed;
+      if (waveProgress > 1.5) {
+        startNewWave();
+      }
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
@@ -43,17 +59,39 @@ const AnimatedGrid = () => {
         const x = col * gridSize;
         const y = row * gridSize;
 
-        // Animate opacity towards target
-        if (Math.abs(cell.opacity - cell.targetOpacity) < 0.01) {
-          cell.targetOpacity = Math.random() * 0.5;
-        } else {
-          cell.opacity += (cell.targetOpacity - cell.opacity) * cell.speed;
+        // Calculate distance based on wave direction
+        let distance = 0;
+        if (waveDirection === "right") {
+          distance = col / cols;
+        } else if (waveDirection === "left") {
+          distance = 1 - col / cols;
+        } else if (waveDirection === "bottom") {
+          distance = row / rows;
+        } else if (waveDirection === "top") {
+          distance = 1 - row / rows;
         }
 
-        // Draw cell with gradient colors
-        const hue = 260 + (col / cols) * 60; // Purple to pink gradient
-        ctx.fillStyle = `hsla(${hue}, 60%, 60%, ${cell.opacity})`;
-        ctx.fillRect(x, y, gridSize - 1, gridSize - 1);
+        // Calculate target opacity based on wave progress
+        const waveFront = waveProgress;
+        const waveWidth = 0.3;
+        let targetOpacity = 0;
+
+        if (distance >= waveFront - waveWidth && distance <= waveFront) {
+          const wavePosition = (waveFront - distance) / waveWidth;
+          targetOpacity = Math.sin(wavePosition * Math.PI) * 0.6;
+        } else if (distance < waveFront - waveWidth && waveProgress < 1.2) {
+          targetOpacity = Math.random() * 0.15;
+        }
+
+        // Smooth transition
+        cell.opacity += (targetOpacity - cell.opacity) * 0.1;
+
+        if (cell.opacity > 0.01) {
+          // Draw cell with gradient colors
+          const hue = 260 + (col / cols) * 60; // Purple to pink gradient
+          ctx.fillStyle = `hsla(${hue}, 60%, 60%, ${cell.opacity})`;
+          ctx.fillRect(x, y, gridSize - 1, gridSize - 1);
+        }
       }
 
       animationFrame = requestAnimationFrame(animate);
