@@ -155,3 +155,10 @@ All colors MUST be HSL.
     transition: var(--transition-smooth);
   }
 }
+
+/* === Custom Global Fixes === */
+
+/* Hide Lovable badge (bottom-right heart icon) */
+[href*="lovable.ai"] {
+  display: none !important;
+}

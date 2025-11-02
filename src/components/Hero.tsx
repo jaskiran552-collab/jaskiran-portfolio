@@ -89,19 +89,35 @@ const Hero = () => {
             </Button>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-16"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <ArrowDown className="w-8 h-8 mx-auto text-primary" />
-            </motion.div>
-          </motion.div>
+       <motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 1, delay: 1 }}
+  className="mt-16"
+>
+  <motion.div
+    animate={{ y: [0, 10, 0] }}
+    transition={{ duration: 2, repeat: Infinity }}
+  >
+    <ArrowDown
+      onClick={() => {
+        // Scrolls to the next section (you can change ID here)
+        const nextSection = document.getElementById("projects");
+        if (nextSection) {
+          nextSection.scrollIntoView({ behavior: "smooth" });
+        } else {
+          // fallback: scroll to bottom
+          window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth",
+          });
+        }
+      }}
+      className="w-8 h-8 mx-auto text-primary cursor-pointer hover:scale-110 transition-transform duration-300"
+    />
+  </motion.div>
+</motion.div>
+
         </div>
       </div>
     </section>

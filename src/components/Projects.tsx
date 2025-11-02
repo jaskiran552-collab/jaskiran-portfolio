@@ -1,150 +1,126 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+
+// ✅ Step 1: Place your "standard.jpg" inside the /public folder
+// Example path: your-project/public/standard.jpg
+const placeholder = "/standard.jpg";
+
+const projects = [
+  {
+    title: "Crop Disease Detection (CNN Model)",
+    description:
+      "A deep learning–based web app using Convolutional Neural Networks to detect crop diseases from leaf images — built with React, Flask, and TensorFlow backend integration.",
+    revealImage:
+      "https://images.unsplash.com/photo-1590490360182-8b7da4b25b4a?auto=format&fit=crop&w=900&q=60",
+  },
+  {
+    title: "E-Commerce Store",
+    description:
+      "A full-stack online shopping experience built with React, Context API, and Stripe integration. Includes product search, dynamic filtering, and a responsive UI.",
+    revealImage:
+      "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=60",
+  },
+  {
+    title: "Portfolio Website",
+    description:
+      "My personal animated portfolio designed using React, Vite, and Tailwind CSS with custom Framer Motion animations and smooth scroll transitions.",
+    revealImage:
+      "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=900&q=60",
+  },
+  {
+    title: "Spotify Clone",
+    description:
+      "A modern Spotify-style music streaming interface with real API data, animated controls, and synchronized album playback experience.",
+    revealImage:
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=60",
+  },
+  {
+    title: "MovieFinder App",
+    description:
+      "A React app that fetches real-time movie data from TMDB API — includes search, genre filtering, and detailed preview pages with dynamic routing.",
+    revealImage:
+      "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=60",
+  },
+  {
+    title: "Book Explorer",
+    description:
+      "A React-based book discovery app fetching data from the Google Books API, showing trending, new releases, and category-wise book previews.",
+    revealImage:
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=60",
+  },
+];
 
 const Projects = () => {
-  const projects = [
-    {
-      title: "Spotify Clone",
-      description: "A fully responsive music streaming app built with React, featuring playlist management and real-time audio controls.",
-      tech: ["React", "Context API", "Tailwind CSS"],
-      github: "#",
-      demo: "#",
-      gradient: "from-green-400 to-emerald-600",
-    },
-    {
-      title: "3D Portfolio",
-      description: "An interactive 3D portfolio website using Three.js and React, showcasing creative web development skills.",
-      tech: ["React", "Three.js", "Framer Motion"],
-      github: "#",
-      demo: "#",
-      gradient: "from-purple-400 to-pink-600",
-    },
-    {
-      title: "Lyric Finder App",
-      description: "Search and discover song lyrics with a clean UI. Features real-time search and artist information integration.",
-      tech: ["React", "REST API", "useState"],
-      github: "#",
-      demo: "#",
-      gradient: "from-blue-400 to-cyan-600",
-    },
-    {
-      title: "Task Manager Pro",
-      description: "A productivity app with drag-and-drop functionality, categories, and priority management for efficient task tracking.",
-      tech: ["React", "useRef", "Local Storage"],
-      github: "#",
-      demo: "#",
-      gradient: "from-orange-400 to-red-600",
-    },
-    {
-      title: "Weather Dashboard",
-      description: "Real-time weather application with location-based forecasts, interactive maps, and beautiful data visualizations.",
-      tech: ["React", "Weather API", "Charts.js"],
-      github: "#",
-      demo: "#",
-      gradient: "from-teal-400 to-blue-600",
-    },
-    {
-      title: "E-Commerce Store",
-      description: "Modern shopping platform with cart functionality, product filters, and smooth checkout experience.",
-      tech: ["React", "Context API", "Stripe"],
-      github: "#",
-      demo: "#",
-      gradient: "from-pink-400 to-rose-600",
-    },
-  ];
-
   return (
-    <section id="projects" className="py-20 bg-muted/30">
+    <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-4">
+        {/* ✨ Header Section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Projects I've <span className="gradient-primary bg-clip-text text-transparent">Built</span> 💻
+            Projects I’ve{" "}
+            <span className="bg-gradient-to-r from-fuchsia-500 via-purple-500 to-violet-500 bg-clip-text text-transparent">
+              Built
+            </span>{" "}
+            💻
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A collection of my recent work and side projects showcasing various skills and technologies
+            Hover to reveal the story behind every creation ✨
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {/* 🧩 Project Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
+              key={index}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.8 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Card className="overflow-hidden shadow-card border-2 hover:border-primary transition-smooth group h-full flex flex-col">
-                <div className={`h-48 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
-                  <motion.div
-                    className="absolute inset-0 bg-black/20"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.3 }}
+              <Card className="relative overflow-hidden group shadow-card border-2 hover:border-primary transition-smooth cursor-pointer rounded-xl bg-background/70 backdrop-blur-md">
+                {/* Image Container */}
+                <div className="relative h-64 overflow-hidden rounded-t-xl">
+                  {/* Standard placeholder (always visible until hover) */}
+                  <motion.img
+                    src={placeholder}
+                    alt="Standard thumbnail"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    whileHover={{
+                      x: index % 2 === 0 ? "-100%" : "100%",
+                    }}
+                    transition={{ duration: 1.4, ease: "easeInOut" }}
                   />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      className="text-white text-6xl opacity-50"
-                    >
-                      💻
-                    </motion.div>
-                  </div>
+
+                  {/* Reveal Image */}
+                  <motion.img
+                    src={project.revealImage}
+                    alt={`${project.title} preview`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    initial={{ x: index % 2 === 0 ? "100%" : "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 1.4, ease: "easeInOut" }}
+                  />
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-smooth">
+                {/* Text Content */}
+                <div className="p-6">
+                  <h3 className="text-2xl font-semibold mb-3 bg-gradient-to-r from-fuchsia-400 via-purple-400 to-violet-500 bg-clip-text text-transparent">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground mb-4 flex-1">
+                  <p className="text-muted-foreground leading-relaxed">
                     {project.description}
                   </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-3">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1 border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-smooth"
-                      asChild
-                    >
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="w-4 h-4 mr-2" />
-                        Code
-                      </a>
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 gradient-primary hover:opacity-90 transition-smooth"
-                      asChild
-                    >
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Demo
-                      </a>
-                    </Button>
-                  </div>
                 </div>
+
+                {/* Gradient Glow Overlay */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-30 bg-gradient-to-r from-fuchsia-500 via-purple-500 to-violet-500 transition-all duration-700"></div>
               </Card>
             </motion.div>
           ))}

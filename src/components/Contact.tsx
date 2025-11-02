@@ -70,12 +70,12 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-sm text-muted-foreground">jaskiran@example.com</p>
+                    <p className="text-sm text-muted-foreground">jaskirank717@gmail.com</p>
                   </div>
                 </motion.a>
 
                 <motion.a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/jaskiran-kaur717/"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ x: 10 }}
@@ -91,7 +91,7 @@ const Contact = () => {
                 </motion.a>
 
                 <motion.a
-                  href="https://github.com"
+                  href="https://github.com/jaskiran552-collab"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ x: 10 }}

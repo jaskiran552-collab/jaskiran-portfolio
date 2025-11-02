@@ -6,6 +6,10 @@ import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import WorkExperience from "@/components/WorkExperience";
+import Resume from "../components/Resume";
+
+
 
 const Index = () => {
   return (
@@ -15,6 +19,8 @@ const Index = () => {
       <About />
       <Projects />
       <Skills />
+      <WorkExperience/>
+      <Resume/>
       <Contact />
       <Footer />
       <ScrollToTop />

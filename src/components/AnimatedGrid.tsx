@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const AnimatedGrid = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -10,47 +10,43 @@ const AnimatedGrid = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Set canvas size
-    const updateCanvasSize = () => {
+    // 🔹 Set up canvas size
+    const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-    updateCanvasSize();
-    window.addEventListener("resize", updateCanvasSize);
+    resize();
+    window.addEventListener("resize", resize);
 
-    const gridSize = 20;
+    // 🔹 Grid setup
+    const gridSize = 10; // smaller = finer pattern
     const cols = Math.ceil(canvas.width / gridSize);
     const rows = Math.ceil(canvas.height / gridSize);
-    
-    // Wave animation state
-    let waveProgress = 0;
-    let waveDirection: "left" | "right" | "top" | "bottom" = "right";
-    let waveSpeed = 0.015;
-    
-    // Create grid cells
-    const cells: { opacity: number }[] = [];
+
+    // 🔹 Initialize each cell with slight randomness
+    const cells: {
+      phase: number;
+      hueShift: number;
+    }[] = [];
     for (let i = 0; i < cols * rows; i++) {
-      cells.push({ opacity: 0 });
+      cells.push({
+        phase: Math.random() * Math.PI * 2,
+        hueShift: Math.random() * 40,
+      });
     }
 
-    const startNewWave = () => {
-      waveProgress = 0;
-      const directions: ("left" | "right" | "top" | "bottom")[] = ["left", "right", "top", "bottom"];
-      waveDirection = directions[Math.floor(Math.random() * directions.length)];
-      waveSpeed = 0.01 + Math.random() * 0.02;
-    };
+    let frameId: number;
 
-    startNewWave();
-
-    let animationFrame: number;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Update wave progress
-      waveProgress += waveSpeed;
-      if (waveProgress > 1.5) {
-        startNewWave();
-      }
+      const time = performance.now() * 0.0015; // slower timing for elegance
+
+      // 🔹 Create directional “light wave” that travels across the screen
+      const waveDirection = Math.sin(time * 0.3) > 0 ? 1 : -1; // flips direction every few seconds
+      const travelSpeed = 0.5;
+      const waveCenter =
+        (Math.sin(time * travelSpeed) * 0.5 + 0.5) * canvas.width; // moves across width
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
@@ -59,49 +55,32 @@ const AnimatedGrid = () => {
         const x = col * gridSize;
         const y = row * gridSize;
 
-        // Calculate distance based on wave direction
-        let distance = 0;
-        if (waveDirection === "right") {
-          distance = col / cols;
-        } else if (waveDirection === "left") {
-          distance = 1 - col / cols;
-        } else if (waveDirection === "bottom") {
-          distance = row / rows;
-        } else if (waveDirection === "top") {
-          distance = 1 - row / rows;
-        }
+        // 🔹 Calculate distance from the current traveling wave center
+        const dx = (x - waveCenter) / canvas.width;
+        const distanceFactor = Math.exp(-Math.abs(dx) * 8); // how far pixel is from active region
 
-        // Calculate target opacity based on wave progress
-        const waveFront = waveProgress;
-        const waveWidth = 0.3;
-        let targetOpacity = 0;
+        // 🔹 Add local wave flicker for realism
+        const flicker =
+          0.4 + 0.6 * Math.sin(time * 2 + cell.phase + col * 0.3 + row * 0.2);
 
-        if (distance >= waveFront - waveWidth && distance <= waveFront) {
-          const wavePosition = (waveFront - distance) / waveWidth;
-          targetOpacity = Math.sin(wavePosition * Math.PI) * 0.6;
-        } else if (distance < waveFront - waveWidth && waveProgress < 1.2) {
-          targetOpacity = Math.random() * 0.15;
-        }
+        // 🔹 Final brightness (stronger near the current wave side)
+        const brightness = distanceFactor * flicker * 0.9;
 
-        // Smooth transition
-        cell.opacity += (targetOpacity - cell.opacity) * 0.1;
-
-        if (cell.opacity > 0.01) {
-          // Draw cell with gradient colors
-          const hue = 260 + (col / cols) * 60; // Purple to pink gradient
-          ctx.fillStyle = `hsla(${hue}, 60%, 60%, ${cell.opacity})`;
+        if (brightness > 0.05) {
+          const hue = 220 + cell.hueShift; // blue-violet tones
+          ctx.fillStyle = `hsla(${hue}, 80%, 60%, ${brightness * 0.7})`;
           ctx.fillRect(x, y, gridSize - 1, gridSize - 1);
         }
       }
 
-      animationFrame = requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
     };
 
     animate();
 
     return () => {
-      window.removeEventListener("resize", updateCanvasSize);
-      cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(frameId);
     };
   }, []);
 
@@ -109,7 +88,7 @@ const AnimatedGrid = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ opacity: 0.6 }}
+      style={{ opacity: 0.7 }}
     />
   );
 };
