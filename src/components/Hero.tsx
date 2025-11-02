@@ -50,7 +50,7 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Hi, I'm <span className="gradient-primary bg-clip-text text-transparent">Jaskiran</span> 👋
+              Hi, I&apos;m <span className="text-primary font-bold">Jaskiran Kaur</span> 👋
             </h1>
           </motion.div>
 
@@ -59,19 +59,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <p className="text-xl md:text-2xl text-muted-foreground mb-4">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8">
               React.js Developer | Passionate about UI, Animation & Web Experiences
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <p className="text-lg text-muted-foreground mb-8">
-              Currently working at <span className="text-primary font-semibold">Accenture</span> on the{" "}
-              <span className="text-primary font-semibold">Comcast XTO</span> project
             </p>
           </motion.div>
 

@@ -43,9 +43,9 @@ const About = () => {
                 My Journey
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                I'm a passionate React.js developer with a love for creating beautiful, intuitive user interfaces. 
-                Currently working at Accenture on the Comcast XTO project, I specialize in building modern web 
-                applications using React, Vite, and Tailwind CSS.
+                I&apos;m a passionate React.js developer with a love for creating beautiful, intuitive user interfaces. 
+                I specialize in building modern web applications using React, Vite, and Tailwind CSS, focusing on 
+                clean code and exceptional user experiences.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 My journey in web development has been driven by curiosity and a constant desire to learn. 
